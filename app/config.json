@@ -1,6 +1,9 @@
 {
   "resources": {
     "models": {
+      "purple-flower": {
+        "path": "purple-flower/source/Purple Flower_mm/Purple Flower_mm.obj"
+      }
     }
   },
   "window": {

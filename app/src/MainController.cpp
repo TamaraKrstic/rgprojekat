@@ -5,6 +5,7 @@
 #include <engine/core/Controller.hpp>
 #include <engine/platform/PlatformController.hpp>
 #include <engine/platform/Window.hpp>
+#include <engine/resources/ResourcesController.hpp>
 
 #include "../../engine/test/app/include/app/MainController.hpp"
 #include "../include/MainController.hpp"
@@ -23,6 +24,16 @@ namespace app {
             return false;
         }
         return true;
+    }
+
+    void MainController::draw_flower() {
+        auto resources = engine::core::Controller::get<engine::resources::ResourcesController>();
+        resources->model("purple-flower");
+
+    }
+
+    void MainController::draw() {
+        draw_flower();
     }
 
 }
