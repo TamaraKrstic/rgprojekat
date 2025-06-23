@@ -13,9 +13,13 @@ namespace app {
 
         bool loop() override;
 
+        void draw_flower();
+
+        void begin_draw() override;
+
         void draw() override;
 
-        void draw_flower();
+        void end_draw() override;
 
     public:
         std::string_view name() const override {
