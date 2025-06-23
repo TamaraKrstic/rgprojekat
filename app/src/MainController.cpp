@@ -27,9 +27,10 @@ namespace app {
     }
 
     void MainController::draw_flower() {
-        auto resources = engine::core::Controller::get<engine::resources::ResourcesController>();
-        resources->model("purple-flower");
-
+        auto resources                    = engine::core::Controller::get<engine::resources::ResourcesController>();
+        engine::resources::Model *model   = resources->model("purple-flower");
+        engine::resources::Shader *shader = resources->shader("basic");
+        model->draw(shader);
     }
 
     void MainController::draw() {

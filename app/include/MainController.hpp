@@ -15,6 +15,8 @@ namespace app {
 
         void draw() override;
 
+        void draw_flower();
+
     public:
         std::string_view name() const override {
             return "app::MainController";
