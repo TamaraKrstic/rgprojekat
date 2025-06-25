@@ -13,7 +13,7 @@ namespace app {
 
         bool loop() override;
 
-        void draw_flower();
+        void draw_backpack();
 
         void update_camera();
 
