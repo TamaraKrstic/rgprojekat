@@ -2,7 +2,8 @@
   "resources": {
     "models": {
       "backpack": {
-        "path": "backpack/backpack.obj"
+        "path": "backpack/backpack.obj",
+        "flip_uvs": false
       }
     }
   },

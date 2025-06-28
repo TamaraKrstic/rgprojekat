@@ -8,8 +8,8 @@
 #include <engine/platform/PlatformController.hpp>
 #include <engine/platform/Window.hpp>
 #include <engine/resources/ResourcesController.hpp>
+#include<wayland-client-core.h>
 
-#include "../../engine/test/app/include/app/MainController.hpp"
 #include "../include/MainController.hpp"
 
 #include <spdlog/spdlog.h>
@@ -30,6 +30,9 @@ namespace app {
 
     void MainController::initialize() {
         spdlog::info("MainController initialised...");
+        auto platform = engine::core::Controller::get<engine::platform::PlatformController>();
+        platform->register_platform_event_observer(std::make_unique<MainPlatformEventObserver>());
+        engine::graphics::OpenGL::enable_depth_testing();
 
     }
 

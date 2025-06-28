@@ -1,14 +1,12 @@
-//
-// Created by tamara on 6/18/25.
-//
-
 #ifndef MAINCONTROLLER_HPP
 #define MAINCONTROLLER_HPP
+
 #include <engine/core/Controller.hpp>
 
-#endif //MAINCONTROLLER_HPP
 namespace app {
+
     class MainController : public engine::core::Controller {
+    public:
         void initialize() override;
 
         bool loop() override;
@@ -25,9 +23,11 @@ namespace app {
 
         void end_draw() override;
 
-    public:
         std::string_view name() const override {
             return "app::MainController";
         }
     };
-}
+
+} // namespace app
+
+#endif //MAINCONTROLLER_HPP
