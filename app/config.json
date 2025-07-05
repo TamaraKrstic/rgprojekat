@@ -1,8 +1,9 @@
 {
   "resources": {
     "models": {
-      "piano": {
-        "path": "boom-box/Boom Box LP.obj"
+      "dancegame": {
+        "path": "dancegame/DDR_FBX.obj",
+        "flip_uvs": true
       }
     }
   },

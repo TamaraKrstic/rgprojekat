@@ -11,7 +11,7 @@ namespace app {
 
         bool loop() override;
 
-        void draw_backpack();
+        void draw_dancegame();
 
         void update_camera();
 

@@ -48,11 +48,11 @@ namespace app {
         return true;
     }
 
-    void MainController::draw_backpack() {
-        auto resources                     = engine::core::Controller::get<engine::resources::ResourcesController>();
-        auto graphics                      = engine::core::Controller::get<engine::graphics::GraphicsController>();
-        engine::resources::Model *backpack = resources->model("piano");
-        engine::resources::Shader *shader  = resources->shader("basic");
+    void MainController::draw_dancegame() {
+        auto resources                      = engine::core::Controller::get<engine::resources::ResourcesController>();
+        auto graphics                       = engine::core::Controller::get<engine::graphics::GraphicsController>();
+        engine::resources::Model *dancegame = resources->model("dancegame");
+        engine::resources::Shader *shader   = resources->shader("basic");
 
         shader->use();
         shader->set_mat4("projection", graphics->projection_matrix());
@@ -61,11 +61,11 @@ namespace app {
         glm::mat4 model = glm::mat4(1.0f);
         model           = glm::translate(model, glm::vec3(0.0f, 0.0f, -3.0f));
 
-        model = glm::scale(model, glm::vec3(0.001f));
+        model = glm::scale(model, glm::vec3(0.1f));
 
         shader->set_mat4("model", model);
 
-        backpack->draw(shader);
+        dancegame->draw(shader);
     }
 
     void MainController::update_camera() {
@@ -111,7 +111,7 @@ namespace app {
 
     void MainController::draw() {
         draw_skybox();
-        draw_backpack();
+        draw_dancegame();
 
     }
 
