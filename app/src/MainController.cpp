@@ -59,7 +59,7 @@ namespace app {
         shader->set_mat4("view", graphics->camera()->view_matrix());
 
         glm::mat4 model = glm::mat4(1.0f);
-        model           = glm::translate(model, glm::vec3(2.0f, -0.5f, -6.0f));
+        model           = glm::translate(model, glm::vec3(0.0f, -5.0f, -5.0f));
 
         model = glm::scale(model, glm::vec3(0.8f));
         shader->set_mat4("model", model);
@@ -103,7 +103,7 @@ namespace app {
 
     void MainController::draw_skybox() {
         auto resources = engine::core::Controller::get<engine::resources::ResourcesController>();
-        auto skybox    = resources->skybox("graffiti_skybox");
+        auto skybox    = resources->skybox("mall_skybox");
         auto shader    = resources->shader("skybox");
         auto graphics  = engine::core::Controller::get<engine::graphics::GraphicsController>();
         graphics->draw_skybox(shader, skybox);
