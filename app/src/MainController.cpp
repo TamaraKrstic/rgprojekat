@@ -59,9 +59,12 @@ namespace app {
         shader->set_mat4("view", graphics->camera()->view_matrix());
 
         glm::mat4 model = glm::mat4(1.0f);
-        model           = glm::translate(model, glm::vec3(0.0f, -5.0f, -5.0f));
+
+        model = glm::translate(model, glm::vec3(15.0f, -5.0f, 5.0f));
+        model = glm::rotate(model, glm::radians(-88.0f), glm::vec3(0.0f, 1.0f, 0.0f));
 
         model = glm::scale(model, glm::vec3(0.8f));
+
         shader->set_mat4("model", model);
 
         dancegame->draw(shader);
