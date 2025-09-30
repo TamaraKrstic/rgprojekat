@@ -29,6 +29,32 @@ out vec4 FragColor;
 in vec2 TexCoords;
 
 uniform sampler2D texture_diffuse1;
+uniform sampler2D specular;
+uniform sampler2D shininess;
+
+struct DirLight{
+vec3 direction;
+vec3 ambient;
+vec3 diffuse;
+vec3 specular;
+};
+
+struct SpotLight{
+vec3 position;
+vec3 direction;
+float cutOff;
+float outercutOff;
+
+float constant;
+float linear;
+float quadratic;
+
+vec3 ambient;
+vec3 diffuse;
+vec3 specular;
+
+};
+
 
 void main() {
     FragColor = vec4(texture(texture_diffuse1, TexCoords).rgb, 1.0);
