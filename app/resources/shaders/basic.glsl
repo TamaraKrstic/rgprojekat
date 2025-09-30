@@ -55,7 +55,19 @@ vec3 specular;
 
 };
 
+vec3 CalcDirLight(DirLight light,vec3 normal,vec3 viewDir);
 
 void main() {
     FragColor = vec4(texture(texture_diffuse1, TexCoords).rgb, 1.0);
+}
+
+vec3 CalcDirLight(DirLight light,vec3 normal,vec3 viewDir){
+vec3 lightDir=normalize(-light.direction);
+float diff=max(dot(normal,lightDir),0.0);
+
+vec3 reflectDir=reflect(-lightDir,normal);
+float spec=pow(max(dot(viewDir,reflectDir),0.0),shininess);
+
+vec3 ambient=light.ambient * vec3(texture(texture_diffuse1,TexCoords));
+vec3 diffuse=light.diffuse*diff*vec3(texture(
 }
