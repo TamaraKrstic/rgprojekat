@@ -28,10 +28,12 @@ out vec4 FragColor;
 
 in vec2 TexCoords;
 in vec3 FragPos;
+in vec3 Normal;
 
 uniform sampler2D texture_diffuse1;
 uniform sampler2D speculard;
 uniform float shininessd;
+
 
 struct DirLight{
 vec3 direction;
@@ -56,12 +58,20 @@ vec3 specular;
 
 };
 
+uniform DirLight dirLight;
+uniform SpotLight spotLight;
+
+
 vec3 CalcDirLight(DirLight light,vec3 normal,vec3 viewDir);
 
 vec3 CalcSpotLight(SpotLight light,vec3 normal,vec3 fragPos,vec3 viewDir);
 
 void main() {
-    FragColor = vec4(texture(texture_diffuse1, TexCoords).rgb, 1.0);
+    vec3 norm=normalize(Normal);
+    vec3 viewDir=normalize(viewPos-FragPos);
+    vec3 result=CalcDirLight(dirLight,norm,viewDir);
+    result+=CalcSpotLight(spotLight,norm,FragPos,viewDir);
+    FragColor = vec4(result, 1.0);
 }
 
 vec3 CalcDirLight(DirLight light,vec3 normal,vec3 viewDir){
