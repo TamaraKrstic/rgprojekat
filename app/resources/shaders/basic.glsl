@@ -29,8 +29,8 @@ out vec4 FragColor;
 in vec2 TexCoords;
 
 uniform sampler2D texture_diffuse1;
-uniform sampler2D specular;
-uniform sampler2D shininess;
+uniform sampler2D speculard;
+uniform float shininessd;
 
 struct DirLight{
 vec3 direction;
@@ -66,8 +66,10 @@ vec3 lightDir=normalize(-light.direction);
 float diff=max(dot(normal,lightDir),0.0);
 
 vec3 reflectDir=reflect(-lightDir,normal);
-float spec=pow(max(dot(viewDir,reflectDir),0.0),shininess);
+float spec=pow(max(dot(viewDir,reflectDir),0.0),shininessd);
 
 vec3 ambient=light.ambient * vec3(texture(texture_diffuse1,TexCoords));
-vec3 diffuse=light.diffuse*diff*vec3(texture(
+vec3 diffuse=light.diffuse*diff*vec3(texture(texture_diffuse1,TexCoords));
+vec3 specular=light.specular*spec*vec3(texture(speculard,TexCoords));
+return (ambient+diffuse+specular);
 }
