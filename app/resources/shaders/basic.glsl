@@ -60,7 +60,7 @@ vec3 specular;
 
 uniform DirLight dirLight;
 uniform SpotLight spotLight;
-
+uniform vec3 viewPos;
 
 vec3 CalcDirLight(DirLight light,vec3 normal,vec3 viewDir);
 
