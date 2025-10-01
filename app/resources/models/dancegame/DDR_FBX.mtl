@@ -9,6 +9,8 @@ Pds 1
 Pl 1
 Ka 1 1 1
 Kd 0.800000011920929 0.800000011920929 0.800000011920929
+Ks 0.5 0.5 0.5
 Ke 0 0 0
 map_Kd DDR_Diffuse2.png
 map_Ke  DDR_Emission.png
+map_Ks DDR_Specular.png
