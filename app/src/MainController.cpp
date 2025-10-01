@@ -69,6 +69,16 @@ namespace app {
 
         model = glm::scale(model, glm::vec3(0.8f));
 
+        shader->set_vec3("viewPos", graphics->camera()->Position);
+
+        //dirLight
+        shader->set_vec3("dirLight.direction", glm::vec3(-0.2f, -1.0f, -0.3f));
+        shader->set_vec3("dirLight.ambient", glm::vec3(0.05f, 0.05f, 0.05f));
+        shader->set_vec3("dirLight.diffuse", glm::vec3(0.3f, 0.3f, 0.3f));
+        shader->set_vec3("dirLight.specular", glm::vec3(0.4f, 0.4f, 0.4f));
+
+        //SpotLight
+
         shader->set_mat4("model", model);
 
         dancegame->draw(shader);
