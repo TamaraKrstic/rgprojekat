@@ -30,10 +30,11 @@ in vec2 TexCoords;
 in vec3 FragPos;
 in vec3 Normal;
 
-uniform sampler2D texture_diffuse1;
-uniform sampler2D speculard;
-uniform float shininessd;
-
+struct Material{
+ sampler2D texture_diffuse1;
+ sampler2D texture_specular1;
+ float shininess;
+}
 
 struct DirLight{
 vec3 direction;
@@ -61,6 +62,7 @@ vec3 specular;
 uniform DirLight dirLight;
 uniform SpotLight spotLight;
 uniform vec3 viewPos;
+uniform Material material;
 
 vec3 CalcDirLight(DirLight light,vec3 normal,vec3 viewDir);
 
@@ -79,11 +81,11 @@ vec3 lightDir=normalize(-light.direction);
 float diff=max(dot(normal,lightDir),0.0);
 
 vec3 reflectDir=reflect(-lightDir,normal);
-float spec=pow(max(dot(viewDir,reflectDir),0.0),shininessd);
+float spec=pow(max(dot(viewDir,reflectDir),0.0),material.shininess);
 
-vec3 ambient=light.ambient * vec3(texture(texture_diffuse1,TexCoords));
-vec3 diffuse=light.diffuse*diff*vec3(texture(texture_diffuse1,TexCoords));
-vec3 specular=light.specular*spec*vec3(texture(speculard,TexCoords));
+vec3 ambient=light.ambient * vec3(texture(material.texture_diffuse1,TexCoords));
+vec3 diffuse=light.diffuse*diff*vec3(texture(material.texture_diffuse1,TexCoords));
+vec3 specular=light.specular*spec*vec3(texture(material.texture_specular1,TexCoords));
 return (ambient+diffuse+specular);
 }
 
@@ -93,7 +95,7 @@ vec3 lightDir=normalize(light.position-fragPos);
 float diff=max(dot(normal,lightDir),0.0);
 
 vec3 reflectDir=reflect(-lightDir,normal);
-float spec=pow(max(dot(viewDir,reflectDir),0.0),shininessd);
+float spec=pow(max(dot(viewDir,reflectDir),0.0),material.shininess);
 
 float distance=length(light.position-fragPos);
 float attenuation=1.0/(light.constant +light.linear *distance+light.quadratic*(distance*distance));
@@ -102,9 +104,9 @@ float theta=dot(lightDir,normalize(-light.direction));
 float epsilon=light.cutOff-light.outercutOff;
 float intensity=clamp((theta-light.outercutOff)/epsilon,0.0,1.0);
 
-vec3 ambient=light.ambient*vec3(texture(texture_diffuse1,TexCoords));
-vec3 diffuse=light.diffuse*diff*vec3(texture(texture_diffuse1,TexCoords));
-vec3 specular=light.specular*spec*vec3(texture(speculard,TextureCoords));
+vec3 ambient=light.ambient*vec3(texture(material.texture_diffuse1,TexCoords));
+vec3 diffuse=light.diffuse*diff*vec3(texture(material.texture_diffuse1,TexCoords));
+vec3 specular=light.specular*spec*vec3(texture(material.texture_specular1,TexCoords));
 ambient*=attenuation*intensivity;
 diffuse*=attenuation*intensivity;
 specular*=attenuation*intensivity;
