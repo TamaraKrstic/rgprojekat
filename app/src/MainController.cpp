@@ -58,6 +58,10 @@ namespace app {
         shader->set_mat4("projection", graphics->projection_matrix());
         shader->set_mat4("view", graphics->camera()->view_matrix());
 
+        shader->set_int("material.texture_diffuse1", 0);
+        shader->set_int("material.texture_specular1", 1);
+        shader->set_float("material.shininess", 32.0f);
+
         glm::mat4 model = glm::mat4(1.0f);
 
         model = glm::translate(model, glm::vec3(15.0f, -5.0f, 5.0f));

@@ -34,7 +34,9 @@ struct Material{
  sampler2D texture_diffuse1;
  sampler2D texture_specular1;
  float shininess;
-}
+};
+
+uniform Material material;
 
 struct DirLight{
 vec3 direction;
@@ -62,7 +64,7 @@ vec3 specular;
 uniform DirLight dirLight;
 uniform SpotLight spotLight;
 uniform vec3 viewPos;
-uniform Material material;
+
 
 vec3 CalcDirLight(DirLight light,vec3 normal,vec3 viewDir);
 
@@ -107,9 +109,9 @@ float intensity=clamp((theta-light.outercutOff)/epsilon,0.0,1.0);
 vec3 ambient=light.ambient*vec3(texture(material.texture_diffuse1,TexCoords));
 vec3 diffuse=light.diffuse*diff*vec3(texture(material.texture_diffuse1,TexCoords));
 vec3 specular=light.specular*spec*vec3(texture(material.texture_specular1,TexCoords));
-ambient*=attenuation*intensivity;
-diffuse*=attenuation*intensivity;
-specular*=attenuation*intensivity;
+ambient*=attenuation*intensity;
+diffuse*=attenuation*intensity;
+specular*=attenuation*intensity;
 return(ambient+diffuse+specular);
 
 
