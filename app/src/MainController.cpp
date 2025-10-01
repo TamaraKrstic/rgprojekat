@@ -82,6 +82,12 @@ namespace app {
         shader->set_vec3("spotLight.direction", graphics->camera()->Front);
         shader->set_float("spotLight.cutOff", glm::cos(glm::radians(12.5f)));
         shader->set_float("spotLight.outerCutOff", glm::cos(glm::radians(15.0f)));
+        shader->set_float("spotLight.constant", 1.0f);
+        shader->set_float("spotLight.linear", 0.09f);
+        shader->set_float("spotLight.quadratic", 0.032f);
+        shader->set_vec3("spotLight.ambient", glm::vec3(0.0f, 0.0f, 0.0f));
+        shader->set_vec3("spotLight.diffuse", glm::vec3(1.0f, 1.0f, 1.0f));
+        shader->set_vec3("spotLight.specular", glm::vec3(1.0f, 1.0f, 1.0f));
 
         shader->set_mat4("model", model);
 
