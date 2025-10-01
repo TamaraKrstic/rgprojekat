@@ -112,7 +112,8 @@ vec3 specular=light.specular*spec*vec3(texture(material.texture_specular1,TexCoo
 ambient*=attenuation*intensity;
 diffuse*=attenuation*intensity;
 specular*=attenuation*intensity;
-return(ambient+diffuse+specular);
+return (ambient+diffuse+specular);
+
 
 
 }
