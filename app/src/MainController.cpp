@@ -60,7 +60,7 @@ namespace app {
 
         shader->set_int("material.texture_diffuse1", 0);
         shader->set_int("material.texture_specular1", 1);
-        shader->set_float("material.shininess", 32.0f);
+        shader->set_float("material.shininess", 64.0f);
 
         glm::mat4 model = glm::mat4(1.0f);
 
@@ -80,14 +80,14 @@ namespace app {
         //SpotLight
         shader->set_vec3("spotLight.position", graphics->camera()->Position);
         shader->set_vec3("spotLight.direction", graphics->camera()->Front);
-        shader->set_float("spotLight.cutOff", glm::cos(glm::radians(30.0f)));
-        shader->set_float("spotLight.outerCutOff", glm::cos(glm::radians(35.0f)));
+        shader->set_float("spotLight.cutOff", glm::cos(glm::radians(20.0f)));
+        shader->set_float("spotLight.outercutOff", glm::cos(glm::radians(25.0f)));
         shader->set_float("spotLight.constant", 1.0f);
-        shader->set_float("spotLight.linear", 0.09f);
-        shader->set_float("spotLight.quadratic", 0.032f);
-        shader->set_vec3("spotLight.ambient", glm::vec3(0.0f, 0.0f, 0.0f));
-        shader->set_vec3("spotLight.diffuse", glm::vec3(1.0f, 1.0f, 1.0f));
-        shader->set_vec3("spotLight.specular", glm::vec3(1.0f, 1.0f, 1.0f));
+        shader->set_float("spotLight.linear", 0.02f);
+        shader->set_float("spotLight.quadratic", 0.001f);
+        shader->set_vec3("spotLight.ambient", glm::vec3(0.1f));
+        shader->set_vec3("spotLight.diffuse", glm::vec3(5.0f));
+        shader->set_vec3("spotLight.specular", glm::vec3(5.0f));
 
         shader->set_mat4("model", model);
 
