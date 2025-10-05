@@ -6,6 +6,10 @@
 namespace app {
 
     class MainController : public engine::core::Controller {
+    private:
+        float spotlight_cutoff_deg = 20.0f;
+        float spotlight_outer_deg  = 25.0f;
+
     public:
         void initialize() override;
 
@@ -14,6 +18,8 @@ namespace app {
         void draw_dancegame();
 
         void update_camera();
+
+        void update_lighting();
 
         void update() override;
 

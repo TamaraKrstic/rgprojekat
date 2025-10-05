@@ -118,6 +118,16 @@ namespace app {
 
     }
 
+    void MainController::update_lighting() {
+        auto platform = engine::core::Controller::get<engine::platform::PlatformController>();
+
+        if (platform->key(engine::platform::KeyId::KEY_UP).is_down()) {
+            spotlight_cutoff_deg = std::min(spotlight_cutoff_deg + 0.01f, 89.0f);
+            spotlight_outer_deg  = spotlight_cutoff_deg + 5.0f;
+        }
+
+    }
+
     void MainController::update() {
 
         update_camera();
