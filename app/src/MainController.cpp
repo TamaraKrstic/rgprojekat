@@ -80,8 +80,8 @@ namespace app {
         //SpotLight
         shader->set_vec3("spotLight.position", graphics->camera()->Position);
         shader->set_vec3("spotLight.direction", graphics->camera()->Front);
-        shader->set_float("spotLight.cutOff", glm::cos(glm::radians(20.0f)));
-        shader->set_float("spotLight.outercutOff", glm::cos(glm::radians(25.0f)));
+        shader->set_float("spotLight.cutOff", glm::cos(glm::radians(spotlight_cutoff_deg)));
+        shader->set_float("spotLight.outercutOff", glm::cos(glm::radians(spotlight_outer_deg)));
         shader->set_float("spotLight.constant", 1.0f);
         shader->set_float("spotLight.linear", 0.02f);
         shader->set_float("spotLight.quadratic", 0.001f);
@@ -125,12 +125,17 @@ namespace app {
             spotlight_cutoff_deg = std::min(spotlight_cutoff_deg + 0.01f, 89.0f);
             spotlight_outer_deg  = spotlight_cutoff_deg + 5.0f;
         }
+        if (platform->key(engine::platform::KeyId::KEY_DOWN).is_down()) {
+            spotlight_cutoff_deg = std::max(spotlight_cutoff_deg - 0.5f, 1.0f);
+            spotlight_outer_deg  = spotlight_cutoff_deg + 5.0f;
+        }
 
     }
 
     void MainController::update() {
 
         update_camera();
+        update_lighting();
     }
 
     void MainController::begin_draw() {
