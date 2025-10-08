@@ -142,25 +142,31 @@ namespace app {
         }
         double t = current_time - pressedstart;
 
-        if (effect == 1 && current_time - pressedstart >= 2.0f) {
-            model_scale  = 1.2f;
-            effect       = 2;
-            pressedstart = current_time;
-        } else if (effect == 2 && current_time - pressedstart >= 4.0f) {
+        if (effect == 1) {
+
+            if (t >= 2.0) {
+                model_scale  = 1.2f;
+                effect       = 2;
+                pressedstart = current_time;
+            }
+        } else if (effect == 2) {
             glm::vec3 spotlightbase = glm::vec3(1.0f, 0.0f, 0.2f);
             double period           = 1.0;
             double omega            = 2.0 * M_PI / period;
 
             float intensity = 0.5f + 0.5f * sin(omega * t);
+            spotlight_color = glm::vec3(intensity, 0.0f, 0.2f);
             if (t >= 5.0) {
                 effect       = 3;
                 pressedstart = current_time;
             }
-        } else if (effect == 3 && current_time - pressedstart >= 5.0f) {
-            model_scale     = 0.8f;
-            spotlight_color = glm::vec3(5.0f);
-            effect          = 0;
-            pressedstart    = -1.0;
+        } else if (effect == 3) {
+            if (t >= 6.0) {
+                model_scale     = 0.8f;
+                spotlight_color = glm::vec3(5.0f);
+                effect          = 0;
+                pressedstart    = -1.0;
+            }
         }
 
     }
