@@ -67,7 +67,7 @@ namespace app {
         model = glm::translate(model, glm::vec3(15.0f, -5.0f, 5.0f));
         model = glm::rotate(model, glm::radians(-88.0f), glm::vec3(0.0f, 1.0f, 0.0f));
 
-        model = glm::scale(model, glm::vec3(0.8f));
+        model = glm::scale(model, glm::vec3(model_scale));
 
         shader->set_vec3("viewPos", graphics->camera()->Position);
 
@@ -85,9 +85,9 @@ namespace app {
         shader->set_float("spotLight.constant", 1.0f);
         shader->set_float("spotLight.linear", 0.02f);
         shader->set_float("spotLight.quadratic", 0.001f);
-        shader->set_vec3("spotLight.ambient", glm::vec3(0.1f));
-        shader->set_vec3("spotLight.diffuse", glm::vec3(5.0f));
-        shader->set_vec3("spotLight.specular", glm::vec3(5.0f));
+        shader->set_vec3("spotLight.ambient", spotlight_color * 0.02f);
+        shader->set_vec3("spotLight.diffuse", spotlight_color);
+        shader->set_vec3("spotLight.specular", spotlight_color);
 
         shader->set_mat4("model", model);
 
@@ -132,10 +132,30 @@ namespace app {
 
     }
 
+    void MainController::playgame() {
+        auto platform       = engine::core::Controller::get<engine::platform::PlatformController>();
+        double current_time = platform->frame_time().current;
+
+        if (platform->key(engine::platform::KeyId::KEY_SPACE).is_down()) {
+            pressedstart = current_time;
+            effect       = 1;
+        }
+
+        if (effect == 1 && current_time - pressedstart >= 2.0f) {
+            model_scale  = 1.2f;
+            effect       = 2;
+            pressedstart = current_time;
+        } else if (effect == 2 && current_time - pressedstart >= 4.0f) {
+            spotlight_color =
+        }
+
+    }
+
     void MainController::update() {
 
         update_camera();
         update_lighting();
+        playgame();
     }
 
     void MainController::begin_draw() {

@@ -9,6 +9,10 @@ namespace app {
     private:
         float spotlight_cutoff_deg = 20.0f;
         float spotlight_outer_deg  = 25.0f;
+        double pressedstart        = -1.0;
+        int effect                 = 0;
+        float model_scale          = 0.8f;
+        glm::vec3 spotlight_color  = glm::vec3(5.0f);
 
     public:
         void initialize() override;
@@ -20,6 +24,8 @@ namespace app {
         void update_camera();
 
         void update_lighting();
+
+        void playgame();
 
         void update() override;
 
