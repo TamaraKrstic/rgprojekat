@@ -62,9 +62,18 @@ namespace app {
         shader->set_int("material.texture_specular1", 1);
         shader->set_float("material.shininess", 64.0f);
 
-        glm::mat4 model = glm::mat4(1.0f);
+        glm::mat4 model    = glm::mat4(1.0f);
+        float base_y       = -5.0f;
+        float model_height = 2.0f;
 
-        model = glm::translate(model, glm::vec3(15.0f, -5.0f, 5.0f));
+        float y_position = base_y;
+
+        if (effect != 0) {
+            float scale_offset = (1.0f - model_scale) * model_height;
+            y_position         = base_y + scale_offset;
+        }
+
+        model = glm::translate(model, glm::vec3(15.0f, y_position, 5.0f));
         model = glm::rotate(model, glm::radians(-88.0f), glm::vec3(0.0f, 1.0f, 0.0f));
 
         model = glm::scale(model, glm::vec3(model_scale));
