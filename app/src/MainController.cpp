@@ -143,8 +143,13 @@ namespace app {
         double t = current_time - pressedstart;
 
         if (effect == 1) {
+            double duration = 2.0;
+            if (t <= duration) {
+                float start_scale = 0.8f;
+                float end_scale   = 1.2f;
 
-            if (t >= 2.0) {
+                model_scale = start_scale + (end_scale - start_scale) * (t / duration);
+            } else {
                 model_scale  = 1.2f;
                 effect       = 2;
                 pressedstart = current_time;
@@ -161,11 +166,16 @@ namespace app {
                 pressedstart = current_time;
             }
         } else if (effect == 3) {
-            if (t >= 6.0) {
-                model_scale     = 0.8f;
-                spotlight_color = glm::vec3(5.0f);
-                effect          = 0;
-                pressedstart    = -1.0;
+            double duration = 5.0;
+            if (t <= duration) {
+                float start_scale = 1.2f;
+                float end_scale   = 0.8f;
+
+                model_scale = start_scale + (end_scale - start_scale) * (t / duration);
+            } else {
+                model_scale  = 0.8f;
+                effect       = 0;
+                pressedstart = -1;
             }
         }
 
