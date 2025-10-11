@@ -72,11 +72,16 @@ namespace app {
         shader->set_vec3("viewPos", graphics->camera()->Position);
 
         //dirLight
-        shader->set_vec3("dirLight.direction", glm::vec3(-0.2f, -1.0f, -0.3f));
-        shader->set_vec3("dirLight.ambient", glm::vec3(0.2f, 0.2f, 0.2f));
-        shader->set_vec3("dirLight.diffuse", glm::vec3(0.7f, 0.7f, 0.7f));
-        shader->set_vec3("dirLight.specular", glm::vec3(0.4f, 0.4f, 0.4f));
-
+        if (dir_light_enabled) {
+            shader->set_vec3("dirLight.direction", dir_light_direction);
+            shader->set_vec3("dirLight.ambient", dir_light_ambient);
+            shader->set_vec3("dirLight.diffuse", dir_light_diffuse);
+            shader->set_vec3("dirLight.specular", dir_light_specular);
+        } else {
+            shader->set_vec3("dirLight.ambient", glm::vec3(0.0f));
+            shader->set_vec3("dirLight.diffuse", glm::vec3(0.0f));
+            shader->set_vec3("dirLight.specular", glm::vec3(0.0f));
+        }
         //SpotLight
         shader->set_vec3("spotLight.position", graphics->camera()->Position);
         shader->set_vec3("spotLight.direction", graphics->camera()->Front);
@@ -183,10 +188,6 @@ namespace app {
     }
 
     void MainController::update() {
-        if (focus_camera_on_model) {
-
-        }
-
         update_camera();
         update_lighting();
         playgame();

@@ -8,13 +8,18 @@ namespace app {
 
     class MainController : public engine::core::Controller {
     private:
-        float spotlight_cutoff_deg = 20.0f;
-        float spotlight_outer_deg  = 25.0f;
-        double pressedstart        = -1.0;
-        int effect                 = 0;
-        float model_scale          = 0.8f;
-        glm::vec3 spotlight_color  = glm::vec3(5.0f);
-        bool focus_camera_on_model = false;
+        float spotlight_cutoff_deg    = 20.0f;
+        float spotlight_outer_deg     = 25.0f;
+        double pressedstart           = -1.0;
+        int effect                    = 0;
+        float model_scale             = 0.8f;
+        glm::vec3 spotlight_color     = glm::vec3(5.0f);
+        bool dir_light_enabled        = true;
+        glm::vec3 dir_light_direction = glm::vec3(-0.2f, -1.0f, -0.3f);
+
+        glm::vec3 dir_light_ambient  = glm::vec3(0.2f);
+        glm::vec3 dir_light_diffuse  = glm::vec3(0.7f);
+        glm::vec3 dir_light_specular = glm::vec3(0.4f);
 
     public:
         void initialize() override;
@@ -28,10 +33,6 @@ namespace app {
         void update_lighting();
 
         void playgame();
-
-        void focusCameraOnModel() {
-            focus_camera_on_model = true;
-        }
 
         void update() override;
 
