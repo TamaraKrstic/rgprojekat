@@ -14,6 +14,7 @@ namespace app {
         int effect                 = 0;
         float model_scale          = 0.8f;
         glm::vec3 spotlight_color  = glm::vec3(5.0f);
+        bool focus_camera_on_model = false;
 
     public:
         void initialize() override;
@@ -27,6 +28,10 @@ namespace app {
         void update_lighting();
 
         void playgame();
+
+        void focusCameraOnModel() {
+            focus_camera_on_model = true;
+        }
 
         void update() override;
 

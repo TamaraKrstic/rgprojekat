@@ -5,6 +5,7 @@
 #include <engine/platform/PlatformController.hpp>
 
 #include <GuiController.hpp>
+#include <MainController.hpp>
 #include <imgui.h>
 
 namespace app {
@@ -27,6 +28,12 @@ namespace app {
 
         ImGui::Begin("Camera info");
         ImGui::Text(" Camera Position:(%f %f %f)", camera->Position.x, camera->Position.y, camera->Position.z);
+
+        if (ImGui::Button("Focus Camera on model")) {
+            auto main = engine::core::Controller::get<app::MainController>();
+            main->focusCameraOnModel();
+
+        }
 
         ImGui::End();
 
