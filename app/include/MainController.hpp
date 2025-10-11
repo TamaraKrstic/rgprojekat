@@ -36,6 +36,26 @@ namespace app {
 
         void update() override;
 
+        bool &get_directional_light_enabled() {
+            return dir_light_enabled;
+        }
+
+        glm::vec3 &get_directional_light_diffuse() {
+            return dir_light_diffuse;
+        }
+
+        glm::vec3 &get_directional_light_specular() {
+            return dir_light_specular;
+        }
+
+        glm::vec3 &get_ambient_light() {
+            return dir_light_ambient;
+        }
+
+        glm::vec3 &get_dirdirection() {
+            return dir_light_direction;
+        }
+
         void begin_draw() override;
 
         void draw_skybox();

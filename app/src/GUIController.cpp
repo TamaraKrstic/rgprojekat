@@ -7,6 +7,7 @@
 #include <GuiController.hpp>
 #include <MainController.hpp>
 #include <imgui.h>
+#include <glm/gtc/type_ptr.hpp>
 
 namespace app {
     void GUIController::initialize() {
@@ -28,11 +29,13 @@ namespace app {
 
         ImGui::Begin("Camera info");
         ImGui::Text(" Camera Position:(%f %f %f)", camera->Position.x, camera->Position.y, camera->Position.z);
-
-        if (ImGui::Button("Focus Camera on model")) {
-            auto main = engine::core::Controller::get<app::MainController>();
-            main->focusCameraOnModel();
-
+        auto main = engine::core::Controller::get<MainController>();
+        if (ImGui::CollapsingHeader("Directional Light")) {
+            ImGui::Checkbox("Enable Directional Light", &main->get_directional_light_enabled());
+            ImGui::ColorEdit3("Ambient", glm::value_ptr(main->get_ambient_light()));
+            ImGui::ColorEdit3("Diffuse", glm::value_ptr(main->get_directional_light_diffuse()));
+            ImGui::ColorEdit3("Specular", glm::value_ptr(main->get_directional_light_specular()));
+            ImGui::SliderFloat3("Direction", glm::value_ptr(main->get_dirdirection()), -1.0f, 1.0f);
         }
 
         ImGui::End();
