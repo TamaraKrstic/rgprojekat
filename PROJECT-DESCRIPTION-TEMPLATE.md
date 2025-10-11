@@ -1,6 +1,6 @@
 # {NAME-OF-THE-PROJECT}
 
-{INDEX} - {STUDENT-FULL-NAME}  
+{96/2022} - {Tamara Krstic}  
 {PROJECT DESCRIPTION}
 
 ## Controls
@@ -38,7 +38,7 @@
 
 ## Models:
 
-[link1]   
+[https://sketchfab.com/3d-models/dance-dance-revolution-80e09c2daea44bf38f22545b04532d74]   
 [link2]
 
 ## Textures

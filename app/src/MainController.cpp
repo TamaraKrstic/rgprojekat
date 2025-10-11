@@ -62,22 +62,13 @@ namespace app {
         shader->set_int("material.texture_specular1", 1);
         shader->set_float("material.shininess", 64.0f);
 
-        glm::mat4 model    = glm::mat4(1.0f);
-        float base_y       = -5.0f;
-        float model_height = 2.0f;
-
-        float y_position = base_y;
-
-        if (effect != 0) {
-            float scale_offset = (1.0f - model_scale) * model_height;
-            y_position         = base_y + scale_offset;
-        }
-
-        model = glm::translate(model, glm::vec3(15.0f, y_position, 5.0f));
-        model = glm::rotate(model, glm::radians(-88.0f), glm::vec3(0.0f, 1.0f, 0.0f));
-
-        model = glm::scale(model, glm::vec3(model_scale));
-
+        glm::mat4 model        = glm::mat4(1.0f);
+        glm::vec3 pivot_offset = glm::vec3(-16.72f, -0.14f, 1.65f);
+        model                  = glm::translate(model, glm::vec3(18.0f, -5.0f, 5.0f));
+        model                  = glm::rotate(model, glm::radians(-88.0f), glm::vec3(0.0f, 1.0f, 0.0f));
+        model                  = glm::translate(model, -pivot_offset);
+        model                  = glm::scale(model, glm::vec3(model_scale));
+        model                  = glm::translate(model, pivot_offset);
         shader->set_vec3("viewPos", graphics->camera()->Position);
 
         //dirLight
