@@ -38,6 +38,15 @@ namespace app {
         platform->register_platform_event_observer(std::make_unique<MainPlatformEventObserver>());
         engine::graphics::OpenGL::enable_depth_testing();
 
+        //usmeravanje kamere na model
+        auto graphics = engine::core::Controller::get<engine::graphics::GraphicsController>();
+        auto camera   = graphics->camera();
+
+        camera->Position    = glm::vec3(18.0f, -3.0f, 10.0f);
+        glm::vec3 model_pos = glm::vec3(18.0f, -5.0f, 5.0f);
+        camera->Front       = glm::normalize(model_pos - camera->Position);
+        camera->Up          = glm::vec3(0.0f, 1.0f, 0.0f);
+
     }
 
     bool MainController::loop() {
@@ -63,7 +72,7 @@ namespace app {
         shader->set_float("material.shininess", 64.0f);
 
         glm::mat4 model        = glm::mat4(1.0f);
-        glm::vec3 pivot_offset = glm::vec3(-16.72f, -0.14f, 1.65f);
+        glm::vec3 pivot_offset = glm::vec3(-18.0f, -0.14f, 1.65f);
         model                  = glm::translate(model, glm::vec3(18.0f, -5.0f, 5.0f));
         model                  = glm::rotate(model, glm::radians(-88.0f), glm::vec3(0.0f, 1.0f, 0.0f));
         model                  = glm::translate(model, -pivot_offset);
