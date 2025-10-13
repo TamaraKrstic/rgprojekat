@@ -38,6 +38,12 @@ namespace app {
         platform->register_platform_event_observer(std::make_unique<MainPlatformEventObserver>());
         engine::graphics::OpenGL::enable_depth_testing();
 
+        auto graphics = engine::core::Controller::get<engine::graphics::GraphicsController>();
+        auto camera   = graphics->camera();
+
+        camera->rotate_camera(-88.0f, 0.0f);
+        engine::graphics::OpenGL::enable_depth_testing();
+
     }
 
     bool MainController::loop() {
