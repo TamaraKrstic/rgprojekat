@@ -27,7 +27,8 @@ namespace app {
         auto gui_controller = engine::core::Controller::get<GUIController>();
         if (!gui_controller->is_enabled()) {
             auto camera = engine::core::Controller::get<engine::graphics::GraphicsController>()->camera();
-            camera->rotate_camera(position.dx, position.dy);
+            float sensitivity_multiplier = 3.0f;
+            camera->rotate_camera(position.dx * sensitivity_multiplier, position.dy * sensitivity_multiplier);
         }
 
     }
@@ -35,13 +36,12 @@ namespace app {
     void MainController::initialize() {
         spdlog::info("MainController initialised...");
 
-        auto graphics = engine::core::Controller::get<engine::graphics::GraphicsController>();
-        auto camera   = graphics->camera();
-        camera->Zoom  = 20.0f;
-
         auto platform = engine::core::Controller::get<engine::platform::PlatformController>();
         platform->register_platform_event_observer(std::make_unique<MainPlatformEventObserver>());
         engine::graphics::OpenGL::enable_depth_testing();
+
+        auto graphics = engine::core::Controller::get<engine::graphics::GraphicsController>();
+        auto camera   = graphics->camera();
 
         camera->Position = glm::vec3(0.0f);
 
@@ -51,7 +51,7 @@ namespace app {
         float yaw   = glm::degrees(atan2(direction.z, direction.x));
         float pitch = glm::degrees(asin(direction.y));
 
-        float deltayaw   = yaw - camera->Yaw + 5.0f;
+        float deltayaw   = yaw - camera->Yaw + 17.0f;
         float deltapitch = pitch - camera->Pitch + 3.0f;
 
         camera->rotate_camera(deltayaw / camera->MouseSensitivity, deltapitch / camera->MouseSensitivity);
