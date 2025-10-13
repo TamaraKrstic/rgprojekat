@@ -41,8 +41,13 @@ namespace app {
         auto graphics = engine::core::Controller::get<engine::graphics::GraphicsController>();
         auto camera   = graphics->camera();
 
-        camera->rotate_camera(-88.0f, 0.0f);
-        engine::graphics::OpenGL::enable_depth_testing();
+        glm::vec3 target    = glm::vec3(18.0f, -5.0f, 5.0f);
+        glm::vec3 direction = glm::normalize(target - glm::vec3(0.0f));
+
+        float yaw   = glm::degrees(atan2(direction.z, direction.x));
+        float pitch = glm::degrees(asin(direction.y));
+
+        camera->rotate_camera(yaw - camera->Yaw, pitch - camera->Pitch);
 
     }
 
