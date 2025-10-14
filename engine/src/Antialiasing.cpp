@@ -63,4 +63,28 @@ namespace engine::graphics {
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
     }
 
+    void Antialiasing::resize(int width, int height) {
+        destroy();
+        initialize(width, height, m_samples);
+    }
+
+    void Antialiasing::destroy() {
+        if (m_texture) {
+            glDeleteTextures(1, &m_texture);
+        }
+        if (m_fbo) {
+            glDeleteFramebuffers(1, &m_fbo);
+        }
+        if (m_resolve_fbo) {
+            glDeleteFramebuffers(1, &m_resolve_fbo);
+        }
+        if (m_resolve_texture) {
+            glDeleteTextures(1, &m_resolve_texture);
+        }
+        if (m_rbo) {
+            glDeleteRenderbuffers(1, &m_rbo);
+        }
+        m_texture = m_resolve_texture = m_resolve_fbo = m_resolve_texture = 0;
+    }
+
 }
