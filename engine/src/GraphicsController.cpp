@@ -37,9 +37,14 @@ namespace engine::graphics {
         (void) io;
         RG_GUARANTEE(ImGui_ImplGlfw_InitForOpenGL(handle, true), "ImGUI failed to initialize for OpenGL");
         RG_GUARANTEE(ImGui_ImplOpenGL3_Init("#version 330 core"), "ImGUI failed to initialize for OpenGL");
+
+        m_antialiasing = std::make_unique<Antialiasing>();
+        m_antialiasing->initialize(m_perspective_params.Width, m_perspective_params.Height, 4);
+
     }
 
     void GraphicsController::terminate() {
+
         if (ImGui::GetCurrentContext()) {
             ImGui_ImplOpenGL3_Shutdown();
             ImGui_ImplGlfw_Shutdown();
@@ -53,6 +58,10 @@ namespace engine::graphics {
 
         m_graphics->orthographic_params().Right = static_cast<float>(width);
         m_graphics->orthographic_params().Top   = static_cast<float>(height);
+
+        if (m_graphics->antialiasing()) {
+            m_graphics->antialiasing()->resize(width, height);
+        }
     }
 
     std::string_view GraphicsController::name() const {
