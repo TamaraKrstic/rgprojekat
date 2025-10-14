@@ -6,6 +6,8 @@
 
 #include "engine/graphics/Antialiasing.hpp"
 
+#include <stdexcept>
+
 namespace engine::graphics {
     void Antialiasing::initialize(int width, int height, int samples) {
         m_width   = width;
@@ -21,6 +23,14 @@ namespace engine::graphics {
         glBindTexture(GL_TEXTURE_2D_MULTISAMPLE, 0);
         glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, 0);
 
-    }
+        glGenRenderbuffers(1, &m_rbo);
+        glBindRenderbuffer(GL_RENDERBUFFER, m_rbo);
+        glRenderbufferStorageMultisample(GL_RENDERBUFFER, samples, GL_DEPTH24_STENCIL8, width, height);
+        glBindRenderbuffer(GL_RENDERBUFFER, 0);
+        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, m_rbo);
 
-}
+        if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+            throw std::runtime_error("Framebuffer is not complete");
+        }
+
+    }
