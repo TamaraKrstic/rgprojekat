@@ -55,18 +55,27 @@ namespace engine::graphics {
 
     void Antialiasing::begin() {
         glBindFramebuffer(GL_FRAMEBUFFER, m_fbo);
-        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
 
     }
 
     void Antialiasing::end() {
         glBindFramebuffer(GL_READ_FRAMEBUFFER, m_fbo);
+        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, m_resolve_fbo);
+        glBlitFramebuffer(
+                0, 0, m_width, m_height,
+                0, 0, m_width, m_height,
+                GL_COLOR_BUFFER_BIT, GL_LINEAR);
+        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
+        glBindFramebuffer(GL_READ_FRAMEBUFFER, m_resolve_fbo);
         glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
         glBlitFramebuffer(
                 0, 0, m_width, m_height,
                 0, 0, m_width, m_height,
-                GL_COLOR_BUFFER_BIT, GL_NEAREST);
+                GL_COLOR_BUFFER_BIT, GL_LINEAR);
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
     }
 
     void Antialiasing::resize(int width, int height) {

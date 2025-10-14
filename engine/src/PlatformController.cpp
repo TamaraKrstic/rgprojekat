@@ -48,6 +48,7 @@ namespace engine::platform {
         glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
         glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
         glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+        glfwWindowHint(GLFW_SAMPLES, 4);
 
         util::Configuration::json &config = util::Configuration::config();
         int window_width = config["window"]["width"];
@@ -92,7 +93,7 @@ namespace engine::platform {
     }
 
     void PlatformController::poll_events() {
-        g_mouse_position.dx = g_mouse_position.dy = 0.0f;
+        g_mouse_position.dx     = g_mouse_position.dy = 0.0f;
         g_mouse_position.scroll = 0.0f;
         glfwPollEvents();
         for (int i = 0; i < KEY_COUNT; ++i) {
@@ -250,8 +251,8 @@ namespace engine::platform {
 
     void initialize_key_maps() {
         // formatter: off
-        #include "glfw_key_mapping.include"
-        #include "engine_key_to_string.include"
+#include "glfw_key_mapping.include"
+#include "engine_key_to_string.include"
         // formatter: on
     }
 

@@ -38,6 +38,7 @@ namespace engine::graphics {
         RG_GUARANTEE(ImGui_ImplGlfw_InitForOpenGL(handle, true), "ImGUI failed to initialize for OpenGL");
         RG_GUARANTEE(ImGui_ImplOpenGL3_Init("#version 330 core"), "ImGUI failed to initialize for OpenGL");
 
+        glEnable(GL_MULTISAMPLE);
         m_antialiasing = std::make_unique<Antialiasing>();
         m_antialiasing->initialize(m_perspective_params.Width, m_perspective_params.Height, 4);
 
