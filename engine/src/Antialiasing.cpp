@@ -48,4 +48,19 @@ namespace engine::graphics {
         }
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
     }
+
+    void Antialiasing::begin() {
+        glBindFramebuffer(GL_FRAMEBUFFER, m_fbo);
+    }
+
+    void Antialiasing::end() {
+        glBindFramebuffer(GL_READ_FRAMEBUFFER, m_fbo);
+        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+        glBlitFramebuffer(
+                0, 0, m_width, m_height,
+                0, 0, m_width, m_height,
+                GL_COLOR_BUFFER_BIT, GL_NEAREST);
+        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    }
+
 }
