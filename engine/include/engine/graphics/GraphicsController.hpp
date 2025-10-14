@@ -8,6 +8,7 @@
 #include <engine/graphics/Camera.hpp>
 #include <engine/core/Controller.hpp>
 #include <engine/platform/PlatformEventObserver.hpp>
+#include<engine/graphics/Antialiasing.hpp>
 
 struct ImGuiContext;
 
@@ -88,6 +89,10 @@ namespace engine::graphics {
             return &m_camera;
         }
 
+        Antialiasing *antialiasing() {
+            return m_antialiasing.get();
+        }
+
         /**
         * @brief Compute the projection matrix.
         * @returns Return perspective projection by default.
@@ -164,6 +169,7 @@ namespace engine::graphics {
 
         glm::mat4 m_projection_matrix{};
         Camera m_camera{};
+        std::unique_ptr<engine::graphics::Antialiasing> m_antialiasing{};
         ImGuiContext *m_imgui_context{};
     };
 
