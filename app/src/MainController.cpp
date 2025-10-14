@@ -13,6 +13,7 @@
 #include "../include/MainController.hpp"
 
 #include <GuiController.hpp>
+#include <GL/gl.h>
 #include <spdlog/spdlog.h>
 
 namespace app {
@@ -227,17 +228,19 @@ namespace app {
     void MainController::draw() {
         auto graphics = engine::core::Controller::get<engine::graphics::GraphicsController>();
 
-        if (graphics->antialiasing()) {
+        /*if (graphics->antialiasing()) {
+            spdlog::info("Antialiasing is enabled, calling begin()");
             graphics->antialiasing()->begin();
 
-        }
+        }*/
 
         draw_skybox();
         draw_dancegame();
 
-        if (graphics->antialiasing()) {
+        /*if (graphics->antialiasing()) {
+            spdlog::info("Antialiasing is enabled, calling end()");
             graphics->antialiasing()->end();
-        }
+        }*/
 
     }
 

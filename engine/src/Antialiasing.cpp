@@ -7,6 +7,7 @@
 #include "engine/graphics/Antialiasing.hpp"
 
 #include <stdexcept>
+#include <spdlog/spdlog.h>
 
 namespace engine::graphics {
     void Antialiasing::initialize(int width, int height, int samples) {
@@ -32,6 +33,7 @@ namespace engine::graphics {
 
         if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
             throw std::runtime_error("Framebuffer is not complete");
+            spdlog::info("Framebuffer is not complete");
         }
 
         glGenFramebuffers(1, &m_resolve_fbo);
@@ -46,12 +48,15 @@ namespace engine::graphics {
 
         if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
             throw std::runtime_error("Framebuffer is not complete");
+            spdlog::info("Framebuffer is not complete");
         }
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
     }
 
     void Antialiasing::begin() {
         glBindFramebuffer(GL_FRAMEBUFFER, m_fbo);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
     }
 
     void Antialiasing::end() {
@@ -85,7 +90,7 @@ namespace engine::graphics {
         if (m_rbo) {
             glDeleteRenderbuffers(1, &m_rbo);
         }
-        m_texture = m_resolve_texture = m_resolve_fbo = m_rbo=m_fbo = 0;
+        m_texture = m_resolve_texture = m_resolve_fbo = m_rbo = m_fbo = 0;
     }
 
 }
