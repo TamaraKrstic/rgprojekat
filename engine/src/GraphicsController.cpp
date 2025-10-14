@@ -45,6 +45,10 @@ namespace engine::graphics {
 
     void GraphicsController::terminate() {
 
+        if (m_antialiasing) {
+            m_antialiasing->destroy();
+        }
+
         if (ImGui::GetCurrentContext()) {
             ImGui_ImplOpenGL3_Shutdown();
             ImGui_ImplGlfw_Shutdown();
