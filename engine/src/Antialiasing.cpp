@@ -52,7 +52,7 @@ namespace engine::graphics {
             spdlog::info("Framebuffer is not complete");
         }
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
-        spdlog::info("Antialiasing FBO size: {} x {}", width, height);
+
     }
 
     void Antialiasing::begin() {
@@ -64,10 +64,8 @@ namespace engine::graphics {
     }
 
     void Antialiasing::end() {
-        spdlog::info("Antialiasing::end() - Start resolving MSAA framebuffer");
         glBindFramebuffer(GL_READ_FRAMEBUFFER, m_fbo);
         glBindFramebuffer(GL_DRAW_FRAMEBUFFER, m_resolve_fbo);
-        spdlog::info("Blitting from MSAA FBO to resolve FBO");
 
         glBlitFramebuffer(
                 0, 0, m_width, m_height,
@@ -79,14 +77,11 @@ namespace engine::graphics {
         glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
         glViewport(0, 0, m_width, m_height);
 
-        spdlog::info("Blitting from resolve FBO to default framebuffer");
-
         glBlitFramebuffer(
                 0, 0, m_width, m_height,
                 0, 0, m_width, m_height,
                 GL_COLOR_BUFFER_BIT, GL_NEAREST);
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
-        spdlog::info("Antialiasing::end() - Done");
 
     }
 
