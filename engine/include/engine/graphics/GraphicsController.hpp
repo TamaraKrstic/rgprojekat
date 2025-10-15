@@ -85,6 +85,8 @@ namespace engine::graphics {
         */
         void draw_skybox(const resources::Shader *shader, const resources::Skybox *skybox);
 
+        void clear_buffers();
+
         Camera *camera() {
             return &m_camera;
         }
