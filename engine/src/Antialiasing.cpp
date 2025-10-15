@@ -51,10 +51,12 @@ namespace engine::graphics {
             spdlog::info("Framebuffer is not complete");
         }
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        spdlog::info("Antialiasing FBO size: {} x {}", width, height);
     }
 
     void Antialiasing::begin() {
         glBindFramebuffer(GL_FRAMEBUFFER, m_fbo);
+        glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
 
     }

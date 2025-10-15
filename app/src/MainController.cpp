@@ -215,13 +215,6 @@ namespace app {
     void MainController::begin_draw() {
         engine::graphics::OpenGL::clear_buffers();
 
-        auto graphics = engine::core::Controller::get<engine::graphics::GraphicsController>();
-
-        if (!graphics->antialiasing()) {
-            graphics->clear_buffers();
-
-        }
-
     }
 
     void MainController::draw_skybox() {
