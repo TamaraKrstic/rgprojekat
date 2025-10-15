@@ -24,7 +24,7 @@ namespace engine::graphics {
         glBindTexture(GL_TEXTURE_2D_MULTISAMPLE, m_texture);
         glTexImage2DMultisample(GL_TEXTURE_2D_MULTISAMPLE, m_samples, GL_RGB, width, height, GL_TRUE);
         glBindTexture(GL_TEXTURE_2D_MULTISAMPLE, 0);
-        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, m_texture, 0);
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D_MULTISAMPLE, m_texture, 0);
 
         glGenRenderbuffers(1, &m_rbo);
         glBindRenderbuffer(GL_RENDERBUFFER, m_rbo);
@@ -72,7 +72,7 @@ namespace engine::graphics {
         glBlitFramebuffer(
                 0, 0, m_width, m_height,
                 0, 0, m_width, m_height,
-                GL_COLOR_BUFFER_BIT, GL_LINEAR);
+                GL_COLOR_BUFFER_BIT, GL_NEAREST);
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
         glBindFramebuffer(GL_READ_FRAMEBUFFER, m_resolve_fbo);
@@ -84,7 +84,7 @@ namespace engine::graphics {
         glBlitFramebuffer(
                 0, 0, m_width, m_height,
                 0, 0, m_width, m_height,
-                GL_COLOR_BUFFER_BIT, GL_LINEAR);
+                GL_COLOR_BUFFER_BIT, GL_NEAREST);
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
         spdlog::info("Antialiasing::end() - Done");
 
