@@ -226,19 +226,19 @@ namespace app {
     }
 
     void MainController::draw() {
-        auto graphics = engine::core::Controller::get<engine::graphics::GraphicsController>();
+        /*auto graphics = engine::core::Controller::get<engine::graphics::GraphicsController>();
 
         if (graphics->antialiasing()) {
 
             graphics->antialiasing()->begin();
-        }
+        }*/
 
         draw_skybox();
         draw_dancegame();
 
-        if (graphics->antialiasing()) {
+        /*if (graphics->antialiasing()) {
             graphics->antialiasing()->end();
-        }
+        }*/
 
     }
 
