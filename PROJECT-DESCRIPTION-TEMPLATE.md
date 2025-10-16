@@ -1,28 +1,30 @@
-# {NAME-OF-THE-PROJECT}
+# {RGPROJEKAT}
 
 {96/2022} - {Tamara Krstic}  
-{PROJECT DESCRIPTION}
+{DDR MASINA U TRZNOM CENTRU}
 
 ## Controls
 
-{BUTTON1} -> {ACTION1}  
-{BUTTON2} -> {ACTION2}  
+{UP} -> {Increase Spotlight cutoff angle}  
+{DOWN} -> {Decrease Spotlight cutoff angle}  
 ...  
-{BUTTONN} -> {ACTIONN}
+{M} -> {Camera Position GUI,setting up the diretional light colour with GUI}
 
 ## Features
 
 ### Fundamental:
 
-[ ] Model with lighting
-[ ] Two types of lighting with customizable colors and movement through GUI or ACTIONS
-[ ] {ACTION_X} --- AFTER_M_SECONDS---Triggers---> {EVENT_A} ---> AFTER_N_SECONDS---Triggers---> {EVENT_B}
+[x] Model with lighting
+[x] Two types of lighting with customizable colors and movement through GUI or ACTIONS
+[x] {BUTTON SPACE} --- AFTER_0_SECONDS---Triggers---> {Model scale up} ---> AFTER_2_SECONDS---Triggers--->
+{Spotlight pulse colour}--AFTER_5_SECONDS-->Triggers---> {Model scale down}--AFTER_5_SECONDS-->Triggers-->{Model back to
+normal}
 
 ### Group A:
 
 [ ] Frame-buffers with post-processing   
 [ ] Instancing  
-[ ] Off-screen Anti-Aliasing  
+[x] Off-screen Anti-Aliasing  
 [ ] Parallax Mapping
 [ ] Bloom with the use of HDR
 
@@ -34,7 +36,7 @@
 
 ### Engine improvement:
 
-[ ] ...
+[Added class Antialiasing.cpp and Antialiasing.hpp header,used functions from them in namespace::graphics ] ...
 
 ## Models:
 
@@ -46,4 +48,8 @@
 [link1]  
 [link2]
 
-{OTHER-RESOURCES}
+{Skybox:https://polyhaven.com/a/royal_esplanade
+Converter to .obj type:https://convert3d.org/app
+Converter from hdri to cubemap:https://hdri-to-cubemap-converter.vercel.app/
+}
+ 
