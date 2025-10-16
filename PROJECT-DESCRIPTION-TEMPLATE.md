@@ -7,7 +7,8 @@
 
 {UP} -> {Increase Spotlight cutoff angle}  
 {DOWN} -> {Decrease Spotlight cutoff angle}  
-...  
+{A,W,S,D}->{ Camera movement}
+{Mouse}-->{Camera rotation}
 {M} -> {Camera Position GUI,setting up the diretional light colour with GUI}
 
 ## Features
@@ -36,7 +37,7 @@ normal}
 
 ### Engine improvement:
 
-[Added class Antialiasing.cpp and Antialiasing.hpp header,used functions from them in namespace::graphics ] ...
+[Created class Antialiasing.cpp and Antialiasing.hpp header,used within namespace::graphics for off-screen AA support ] ...
 
 ## Models:
 
@@ -48,8 +49,8 @@ normal}
 [link1]  
 [link2]
 
-{Skybox:https://polyhaven.com/a/royal_esplanade
-Converter to .obj type:https://convert3d.org/app
-Converter from hdri to cubemap:https://hdri-to-cubemap-converter.vercel.app/
+{Skybox:https://polyhaven.com/a/royal_esplanade }
+{Converter to .obj type:https://convert3d.org/app }
+{Converter from hdri to cubemap:https://hdri-to-cubemap-converter.vercel.app/
 }
  
